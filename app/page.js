@@ -181,7 +181,7 @@ export default function App() {
 
       </main>
 
-      <div className="mx-3 mt-51 mb-4 rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
+      <div className="mx-4 mt-51 mb-4 rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
         <h2 className="text-base font-bold">Customize Demo Receipt</h2>
 
         <div>
