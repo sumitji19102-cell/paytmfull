@@ -3,149 +3,166 @@ import React from "react";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white font-sans text-[#292929]">
-      <div className="mx-auto w-full max-w-[1000px]">
+    <div className="min-h-screen w-full bg-white font-sans text-[#292929] overflow-x-hidden">
 
-        {/* Header */}
-        <header className="flex items-center justify-between px-[38px] pt-[38px] pb-[75px]">
-          <div className="flex items-center gap-[30px]">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-              <path d="M30 8L14 24L30 40M14 24H44"
-                stroke="#222" strokeWidth="3.5"
-                strokeLinecap="round" strokeLinejoin="round" />
+      {/* Top Header */}
+      <header className="flex h-[55px] items-center justify-between px-[13px]">
+        <div className="flex items-center gap-[10px]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6M9 12H22"
+              stroke="#222" strokeWidth="1.8"
+              strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+
+          <h1 className="text-[14px] font-extrabold tracking-[-0.4px] whitespace-nowrap">
+            Sent Successfully
+          </h1>
+        </div>
+
+        <div className="flex items-center gap-[13px] text-[12px] font-bold text-[#08477f]">
+          <span>Share</span>
+          <span>Help</span>
+        </div>
+      </header>
+
+      {/* Main Receipt */}
+      <main className="mx-[12px] rounded-[13px] border border-[#e8e8e8] px-[12px] pt-[17px] pb-[16px]">
+
+        {/* Amount */}
+        <section>
+          <h2 className="text-[11px] font-bold">
+            Amount
+          </h2>
+
+          <div className="mt-[8px] flex items-center gap-[7px]">
+            <span className="text-[25px] font-extrabold leading-none tracking-[-1.2px]">
+              ₹15
+            </span>
+
+            <svg width="25" height="25" viewBox="0 0 40 40">
+              <path
+                d="M20 1L26 5L33 4L35 11L40 17L36 24L38 32L30 35L25 40L18 36L11 38L8 31L1 27L4 19L2 12L10 9L14 2Z"
+                fill="#25B981"
+              />
+              <path
+                d="M12 20L18 26L29 14"
+                fill="none"
+                stroke="white"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
-            <h1 className="text-[40px] font-extrabold tracking-[-1.5px]">
-              Sent Successfully
-            </h1>
           </div>
 
-          <div className="flex gap-[38px] text-[32px] font-bold text-[#08477f]">
-            <span>Share</span>
-            <span>Help</span>
+          <p className="mt-[10px] text-[12px] font-medium">
+            Rupees Fifteen Only
+          </p>
+
+          <div className="mt-[14px] inline-flex items-center gap-[5px] rounded-full border border-[#c9e5d5] bg-[#e0f1e8] px-[12px] py-[6px] text-[12px] font-bold">
+            <span>💵</span>
+            Money Transfer
           </div>
-        </header>
+        </section>
 
-        {/* Main Card */}
-        <main className="mx-[37px] rounded-[38px] border-[2px] border-[#e8e8e8] px-[36px] py-[43px]">
+        <div className="my-[19px] h-[1px] bg-[#e8e8e8]" />
 
-          {/* Amount */}
-          <section>
-            <h2 className="text-[32px] font-bold">Amount</h2>
+        {/* Receiver */}
+        <section>
+          <h2 className="text-[11px] font-bold">
+            To
+          </h2>
 
-            <div className="mt-[20px] flex items-center gap-[17px]">
-              <span className="text-[76px] leading-none font-extrabold tracking-[-4px]">
-                ₹15
-              </span>
-
-              <svg width="72" height="72" viewBox="0 0 72 72">
-                <path d="M36 2L45 7L56 6L61 17L69 25L66 37L69 48L59 57L55 67L43 65L32 71L23 63L12 62L10 50L3 41L7 30L5 19L16 12L24 3Z"
-                  fill="#25B981"/>
-                <path d="M23 36L32 45L49 27"
-                  fill="none" stroke="white" strokeWidth="5"
-                  strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-
-            <p className="mt-[24px] text-[34px] font-medium">
-              Rupees Fifteen Only
-            </p>
-
-            <div className="mt-[37px] inline-flex items-center gap-3 rounded-full border-[3px] border-[#c9e5d5] bg-[#e0f1e8] px-[36px] py-[14px] text-[34px] font-bold">
-              <span>💵</span>
-              <span>Money Transfer</span>
-            </div>
-          </section>
-
-          <div className="my-[56px] h-[2px] w-full bg-[#e8e8e8]" />
-
-          {/* Receiver */}
-          <section>
-            <h2 className="text-[32px] font-bold">To</h2>
-
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-[12px]">
-                  <h2 className="text-[48px] font-extrabold tracking-[-1.5px]">
-                    Tinku Meena
-                  </h2>
-
-                  <svg width="48" height="48" viewBox="0 0 48 48">
-                    <path d="M24 1L31 5L39 5L42 13L47 20L43 28L44 36L35 40L30 47L22 43L14 45L10 37L3 33L6 24L3 16L11 11L15 3Z"
-                      fill="#12A9DB"/>
-                    <path d="M14 24L21 31L34 17"
-                      fill="none" stroke="white" strokeWidth="4"
-                      strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-
-                <p className="mt-[12px] text-[34px] font-medium">
-                  UPI ID: 9460207882-6@mbkns
-                </p>
-              </div>
-
-              <div className="flex h-[110px] w-[110px] shrink-0 items-center justify-center rounded-full bg-[#b5ffb9] text-[34px] font-bold text-[#008b58]">
-                TM
-              </div>
-            </div>
-
-            <div className="mt-[50px] flex flex-wrap gap-[36px]">
-              <button className="rounded-full border-[2.5px] border-[#08477f] px-[26px] py-[15px] text-[34px] font-medium text-[#08477f]">
-                Pay Again
-              </button>
-
-              <button className="rounded-full border-[2.5px] border-[#08477f] px-[26px] py-[15px] text-[34px] font-medium text-[#08477f]">
-                View History
-              </button>
-            </div>
-          </section>
-
-          <div className="my-[56px] h-[2px] w-full bg-[#e8e8e8]" />
-
-          {/* Sender */}
-          <section>
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-[32px] font-bold">From</h2>
-
-                <h2 className="mt-[8px] text-[46px] font-extrabold tracking-[-1.5px]">
-                  Aneesh Kumar Maury
+          <div className="mt-[7px] flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-[4px]">
+                <h2 className="whitespace-nowrap text-[17px] font-extrabold tracking-[-0.6px]">
+                  Tinku Meena
                 </h2>
+
+                <svg width="17" height="17" viewBox="0 0 40 40" className="shrink-0">
+                  <path
+                    d="M20 1L26 5L33 4L35 11L40 17L36 24L38 32L30 35L25 40L18 36L11 38L8 31L1 27L4 19L2 12L10 9L14 2Z"
+                    fill="#12A9DB"
+                  />
+                  <path
+                    d="M12 20L18 26L29 14"
+                    fill="none"
+                    stroke="white"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </div>
 
-              <div className="h-[110px] w-[110px] shrink-0 overflow-hidden rounded-full border-[3px] border-[#e5e5e5]">
-                <img
-                  src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200"
-                  alt="Profile"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+              <p className="mt-[5px] whitespace-nowrap text-[12px] font-medium">
+                UPI ID: 9460207882-6@mbkns
+              </p>
             </div>
 
-            <p className="mt-[22px] text-[34px] font-medium">
-              UPI ID: maurya.aneesh@ptyes
+            <div className="flex h-[37px] w-[37px] shrink-0 items-center justify-center rounded-full bg-[#b5ffb9] text-[12px] font-bold text-[#008b58]">
+              TM
+            </div>
+          </div>
+
+          <div className="mt-[17px] flex items-center gap-[12px]">
+            <button className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]">
+              Pay Again
+            </button>
+
+            <button className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]">
+              View History
+            </button>
+          </div>
+        </section>
+
+        <div className="my-[19px] h-[1px] bg-[#e8e8e8]" />
+
+        {/* Sender */}
+        <section>
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-[11px] font-bold">
+                From
+              </h2>
+
+              <h2 className="mt-[4px] whitespace-nowrap text-[16px] font-extrabold tracking-[-0.5px]">
+                Aneesh Kumar Maury
+              </h2>
+            </div>
+
+            <img
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=150"
+              alt="Profile"
+              className="h-[37px] w-[37px] shrink-0 rounded-full border border-[#e5e5e5] object-cover"
+            />
+          </div>
+
+          <p className="mt-[8px] text-[12px] font-medium">
+            UPI ID: maurya.aneesh@ptyes
+          </p>
+
+          <p className="mt-[5px] text-[12px] font-medium">
+            Airtel Payments Bank - 6759 <span className="text-[9px] text-red-600">◉</span>
+          </p>
+
+          <div className="mt-[19px] space-y-[5px] text-[12px] font-medium">
+            <p>
+              Paid at 08:54 AM, 28 Mar 2026
             </p>
 
-            <div className="mt-[10px] flex items-center gap-3">
-              <p className="text-[34px] font-medium">
-                Airtel Payments Bank - 6759
-              </p>
-              <span className="flex h-[32px] w-[32px] items-center justify-center rounded-full border border-gray-200 text-[15px] text-red-600">
-                airtel
+            <p className="flex flex-wrap items-center gap-[4px]">
+              UPI Ref No: 399704736047
+              <span className="font-bold text-[#08477f]">
+                Copy
               </span>
-            </div>
+            </p>
+          </div>
+        </section>
 
-            <div className="mt-[62px] space-y-[12px] text-[34px] font-medium">
-              <p>Paid at 08:54 AM, 28 Mar 2026</p>
-
-              <p className="flex flex-wrap items-center gap-[10px]">
-                UPI Ref No: 399704736047
-                <span className="font-bold text-[#08477f]">Copy</span>
-              </p>
-            </div>
-          </section>
-
-        </main>
-      </div>
+      </main>
     </div>
   );
 }
+
