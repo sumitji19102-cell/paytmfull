@@ -150,9 +150,17 @@ export default function App() {
                 </svg>
               </div>
 
-              <p className="mt-[5px] whitespace-nowrap text-[12px] font-medium">
-                UPI ID: {receiverUPI || "Enter UPI ID"}
-              </p>
+              <div className="mt-[5px] flex items-center gap-[5px]">
+  <p className="whitespace-nowrap text-[12px] font-medium">
+    UPI ID: {receiverUPI || "Enter UPI ID"}
+  </p>
+
+  <img
+    src="https://i.ibb.co/6c1HywhW/Paytm-logo.png"
+    alt="UPI Logo"
+    className="h-[40px] w-[40px] object-contain"
+  />
+</div>
             </div>
 
             <div className="flex h-[37px] w-[37px] shrink-0 items-center justify-center rounded-full bg-[#b5ffb9] text-[12px] font-bold text-[#008b58]">
@@ -197,9 +205,18 @@ export default function App() {
             UPI ID: maurya.aneesh@ptyes
           </p>
 
-          <p className="mt-[5px] text-[12px] font-medium">
-            Airtel Payments Bank - 6759 <span className="text-[9px] text-red-600">◉</span>
-          </p>
+          <div className="mt-[5px] flex items-center gap-[6px]">
+
+
+  <p className="text-[12px] font-medium">
+    Airtel Payments Bank - 6759
+  </p>
+    <img
+    src="https://i.ibb.co/MySwSHnt/Airtel-SUi-R2r4b.jpg"
+    alt="Bank Logo"
+    className="h-[12px] w-[12px] rounded-full object-contain"
+  />
+</div>
 
           <div className="mt-[19px] space-y-[5px] text-[12px] font-medium">
           
