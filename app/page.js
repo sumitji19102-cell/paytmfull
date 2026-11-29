@@ -1,49 +1,65 @@
 
-'use client'
-import React, { useState } from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 
 export default function App() {
+  // Generate a random 12-digit demo reference
   const generateReference = () => {
     const digits = new Uint32Array(12);
-    crypto.getRandomValues(digits);
+    window.crypto.getRandomValues(digits);
+
     return (
       String((digits[0] % 9) + 1) +
-      Array.from(digits.slice(1), n => n % 10).join("")
+      Array.from(digits.slice(1), (n) => n % 10).join("")
     );
   };
 
   const [receiverName, setReceiverName] = useState("Tinku Meena");
   const [receiverUPI, setReceiverUPI] = useState("9460207882-6@mbkns");
-  const [referenceNumber, setReferenceNumber] = useState(generateReference);
 
-  const initials = receiverName
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(word => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase() || "TM";
+  // Do not generate browser randomness during rendering
+  const [referenceNumber, setReferenceNumber] = useState("000000000000");
+
+  // Generate a new reference after the page loads
+  useEffect(() => {
+    setReferenceNumber(generateReference());
+  }, []);
+
+  // Automatically generate initials from receiver name
+  const initials =
+    receiverName
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((word) => word[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "TM";
 
   return (
-    <div className="min-h-screen w-full bg-white font-sans text-[#292929] overflow-x-hidden">
+    <div className="min-h-screen w-full overflow-x-hidden bg-white font-sans text-[#292929]">
 
-      {/* Customization Inputs */}
-      
       {/* Demo Notice */}
-     
+      <div className="bg-amber-100 px-3 py-2 text-center text-xs font-bold text-amber-900">
+        DEMO ONLY — NOT A REAL PAYMENT
+      </div>
 
       {/* Top Header */}
       <header className="flex h-[55px] items-center justify-between px-[13px]">
         <div className="flex items-center gap-[10px]">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M15 18L9 12L15 6M9 12H22"
-              stroke="#222" strokeWidth="1.8"
-              strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M15 18L9 12L15 6M9 12H22"
+              stroke="#222"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
 
-          <h1 className="text-[14px] font-extrabold tracking-[-0.4px] whitespace-nowrap">
-            Sent Successfully
+          <h1 className="whitespace-nowrap text-[14px] font-extrabold tracking-[-0.4px]">
+            Demo Receipt
           </h1>
         </div>
 
@@ -54,7 +70,7 @@ export default function App() {
       </header>
 
       {/* Main Receipt */}
-      <main className="mx-[12px] rounded-[13px] border border-[#e8e8e8] px-[12px] pt-[17px] pb-[16px]">
+      <main className="mx-[12px] rounded-[13px] border border-[#e8e8e8] px-[12px] pb-[16px] pt-[17px]">
 
         {/* Amount */}
         <section>
@@ -100,11 +116,16 @@ export default function App() {
           <div className="mt-[7px] flex items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="flex items-center gap-[4px]">
-                <h2 className="whitespace-nowrap text-[17px] font-extrabold tracking-[-0.6px]">
+                <h2 className="break-words text-[17px] font-extrabold tracking-[-0.6px]">
                   {receiverName || "Receiver Name"}
                 </h2>
 
-                <svg width="17" height="17" viewBox="0 0 40 40" className="shrink-0">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 40 40"
+                  className="shrink-0"
+                >
                   <path
                     d="M20 1L26 5L33 4L35 11L40 17L36 24L38 32L30 35L25 40L18 36L11 38L8 31L1 27L4 19L2 12L10 9L14 2Z"
                     fill="#12A9DB"
@@ -120,7 +141,7 @@ export default function App() {
                 </svg>
               </div>
 
-              <p className="mt-[5px] whitespace-nowrap text-[12px] font-medium">
+              <p className="mt-[5px] break-all text-[12px] font-medium">
                 UPI ID: {receiverUPI || "Enter UPI ID"}
               </p>
             </div>
@@ -131,11 +152,17 @@ export default function App() {
           </div>
 
           <div className="mt-[17px] flex items-center gap-[12px]">
-            <button className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]">
+            <button
+              type="button"
+              className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]"
+            >
               Pay Again
             </button>
 
-            <button className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]">
+            <button
+              type="button"
+              className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]"
+            >
               View History
             </button>
           </div>
@@ -156,7 +183,7 @@ export default function App() {
 
             <img
               src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=150"
-              alt="Profile"
+              alt="Demo profile"
               className="h-[37px] w-[37px] shrink-0 rounded-full border border-[#e5e5e5] object-cover"
             />
           </div>
@@ -178,16 +205,20 @@ export default function App() {
             </p>
           </div>
         </section>
-
       </main>
 
-      <div className="mx-4 mt-51 mb-4 rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
-        <h2 className="text-base font-bold">Customize Demo Receipt</h2>
+      {/* Customization Inputs */}
+      <div className="mx-4 mb-4 mt-[204px] space-y-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
+        <h2 className="text-base font-bold">
+          Customize Demo Receipt
+        </h2>
 
+        {/* Receiver Name */}
         <div>
           <label className="mb-1 block text-sm font-semibold">
             Receiver Name
           </label>
+
           <input
             type="text"
             value={receiverName}
@@ -197,10 +228,12 @@ export default function App() {
           />
         </div>
 
+        {/* Receiver UPI */}
         <div>
           <label className="mb-1 block text-sm font-semibold">
             Receiver UPI ID
           </label>
+
           <input
             type="text"
             value={receiverUPI}
@@ -210,14 +243,15 @@ export default function App() {
           />
         </div>
 
+        {/* Generate New Reference */}
         <button
+          type="button"
           onClick={() => setReferenceNumber(generateReference())}
           className="w-full rounded-lg bg-[#08477f] py-3 text-sm font-bold text-white"
         >
-          Generate New Demoo Reference
+          Generate New Demo Reference
         </button>
       </div>
-
     </div>
   );
 }
