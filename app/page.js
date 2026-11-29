@@ -227,6 +227,14 @@ export default function App() {
 
       </div>
 
+ <div className="overflow-hidden rounded-xl">
+  <img
+    src="https://i.ibb.co/spYCgmS9/file-0000000098888211aaad493b2e530d05.png"
+    alt="Poster"
+    className="w-full h-[55px] object-contain"
+  />
+</div>
+
       {/* Two Input Boxes */}
       <div className="mx-4 mb-4 mt-52 rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
 
