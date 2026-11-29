@@ -15,8 +15,8 @@ export default function App() {
   };
 
   const [referenceNumber, setReferenceNumber] = useState("000000000000");
-  const [receiverName, setReceiverName] = useState("Tinku Meena");
-  const [receiverUPI, setReceiverUPI] = useState("9460207882-6@mbkns");
+  const [receiverName, setReceiverName] = useState(" ");
+  const [receiverUPI, setReceiverUPI] = useState("");
   const [paidAt, setPaidAt] = useState("");
 
   useEffect(() => {
@@ -214,7 +214,18 @@ export default function App() {
           </div>
         </section>
 
+        
+
       </main>
+      <div className="w-full max-w-md overflow-hidden rounded-xl">
+
+        <img
+          src="https://i.ibb.co/bMTng55R/photo-2026-11-29-07-59-00-removebg-preview.png"
+          alt="Poster"
+          className="w-full h-auto object-contain"
+        />
+
+      </div>
 
       {/* Two Input Boxes */}
       <div className="mx-4 mb-4 mt-52 rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
@@ -252,15 +263,7 @@ export default function App() {
         </div>
 
       </div>
-       <div className="w-full max-w-md overflow-hidden rounded-xl">
-
-        <img
-          src="https://i.ibb.co/bMTng55R/photo-2026-11-29-07-59-00-removebg-preview.png"
-          alt="Poster"
-          className="w-full h-auto object-contain"
-        />
-
-      </div>
+       
     </div>
   );
 }
