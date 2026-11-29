@@ -60,7 +60,7 @@ export default function App() {
 
    
       {/* Top Header */}
-      <header className="flex h-[55px] items-center justify-between px-[13px]">
+      <header className="flex mt-9 h-[55px] items-center justify-between px-[13px]">
         <div className="flex items-center gap-[10px]">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <path d="M15 18L9 12L15 6M9 12H22"
@@ -69,7 +69,7 @@ export default function App() {
           </svg>
 
           <h1 className="text-[14px] font-extrabold tracking-[-0.4px] whitespace-nowrap">
-            Demo Receipt
+            Sent Successfully
           </h1>
         </div>
 
