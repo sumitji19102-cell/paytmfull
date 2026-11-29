@@ -88,26 +88,17 @@ export default function App() {
             Amount
           </h2>
 
-          <div className="mt-[8px] flex items-center gap-[7px]">
-            <span className="text-[25px] font-extrabold leading-none tracking-[-1.2px]">
-              ₹15
-            </span>
+       <div className="mt-[8px] flex items-center gap-[7px]">
+  <span className="text-[25px] font-extrabold leading-none tracking-[-1.2px]">
+    ₹15
+  </span>
 
-            <svg width="25" height="25" viewBox="0 0 40 40">
-              <path
-                d="M20 1L26 5L33 4L35 11L40 17L36 24L38 32L30 35L25 40L18 36L11 38L8 31L1 27L4 19L2 12L10 9L14 2Z"
-                fill="#25B981"
-              />
-              <path
-                d="M12 20L18 26L29 14"
-                fill="none"
-                stroke="white"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
+  <img
+    src="https://i.ibb.co/67W6gB9F/photo-2026-11-29-07-58-50.jpg"
+    alt="Demo status icon"
+    className="h-[25px] w-[25px] object-contain"
+  />
+</div>
 
           <p className="mt-[10px] text-[12px] font-medium">
             Rupees Fifteen Only
@@ -129,26 +120,17 @@ export default function App() {
 
           <div className="mt-[7px] flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="flex items-center gap-[4px]">
-                <h2 className="whitespace-nowrap text-[17px] font-extrabold tracking-[-0.6px]">
-                  {receiverName || "Receiver Name"}
-                </h2>
+             <div className="flex items-center gap-[4px]">
+  <h2 className="whitespace-nowrap text-[17px] font-extrabold tracking-[-0.6px]">
+    {receiverName || "Receiver Name"}
+  </h2>
 
-                <svg width="17" height="17" viewBox="0 0 40 40" className="shrink-0">
-                  <path
-                    d="M20 1L26 5L33 4L35 11L40 17L36 24L38 32L30 35L25 40L18 36L11 38L8 31L1 27L4 19L2 12L10 9L14 2Z"
-                    fill="#12A9DB"
-                  />
-                  <path
-                    d="M12 20L18 26L29 14"
-                    fill="none"
-                    stroke="white"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
+  <img
+    src="https://i.ibb.co/kV9CC0yr/photo-2026-11-29-07-58-56.jpg"
+    alt="Demo verification icon"
+    className="h-[17px] w-[17px] shrink-0 object-contain"
+  />
+</div>
 
               <div className="mt-[-5px] flex items-center gap-[5px]">
   <p className="whitespace-nowrap text-[12px] font-medium">
