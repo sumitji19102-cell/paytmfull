@@ -14,17 +14,51 @@ export default function App() {
     );
   };
 
-  // Start with a static value to avoid crypto during prerendering
   const [referenceNumber, setReferenceNumber] = useState("000000000000");
+  const [receiverName, setReceiverName] = useState("Tinku Meena");
+  const [receiverUPI, setReceiverUPI] = useState("9460207882-6@mbkns");
+  const [paidAt, setPaidAt] = useState("");
 
-  // Generate the reference number only after the component mounts
   useEffect(() => {
     setReferenceNumber(generateReference());
+
+    const updateDateTime = () => {
+      const now = new Date();
+
+      const time = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+
+      const date = now.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+
+      setPaidAt(`${time}, ${date}`);
+    };
+
+    updateDateTime();
+    const interval = setInterval(updateDateTime, 1000);
+
+    return () => clearInterval(interval);
   }, []);
+
+  const initials = receiverName
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(word => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase() || "TM";
 
   return (
     <div className="min-h-screen w-full bg-white font-sans text-[#292929] overflow-x-hidden">
 
+   
       {/* Top Header */}
       <header className="flex h-[55px] items-center justify-between px-[13px]">
         <div className="flex items-center gap-[10px]">
@@ -35,7 +69,7 @@ export default function App() {
           </svg>
 
           <h1 className="text-[14px] font-extrabold tracking-[-0.4px] whitespace-nowrap">
-            Sent Successfully
+            Demo Receipt
           </h1>
         </div>
 
@@ -97,7 +131,7 @@ export default function App() {
             <div className="min-w-0">
               <div className="flex items-center gap-[4px]">
                 <h2 className="whitespace-nowrap text-[17px] font-extrabold tracking-[-0.6px]">
-                  Tinku Meena
+                  {receiverName || "Receiver Name"}
                 </h2>
 
                 <svg width="17" height="17" viewBox="0 0 40 40" className="shrink-0">
@@ -117,12 +151,12 @@ export default function App() {
               </div>
 
               <p className="mt-[5px] whitespace-nowrap text-[12px] font-medium">
-                UPI ID: 9460207882-6@mbkns
+                UPI ID: {receiverUPI || "Enter UPI ID"}
               </p>
             </div>
 
             <div className="flex h-[37px] w-[37px] shrink-0 items-center justify-center rounded-full bg-[#b5ffb9] text-[12px] font-bold text-[#008b58]">
-              TM
+              {initials}
             </div>
           </div>
 
@@ -168,20 +202,57 @@ export default function App() {
           </p>
 
           <div className="mt-[19px] space-y-[5px] text-[12px] font-medium">
+          
+
             <p>
-              Paid at 08:54 AM, 28 Mar 2026
+              Paid at {paidAt || "Loading date and time..."}
             </p>
 
             <p className="flex flex-wrap items-center gap-[4px]">
               UPI Ref No: {referenceNumber}
-              <span className="font-bold text-[#08477f]">
-                Copy
-              </span>
+              <span className="text-[12px] text-blue-800 font-bold">Copy</span>
             </p>
           </div>
         </section>
 
       </main>
+
+      {/* Two Input Boxes */}
+      <div className="mx-4 mb-4 mt-52 rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
+
+        <h2 className="text-base font-bold">
+          Customize Demo Receipt
+        </h2>
+
+        <div>
+          <label className="mb-1 block text-sm font-semibold">
+            Receiver Name
+          </label>
+
+          <input
+            type="text"
+            value={receiverName}
+            onChange={(e) => setReceiverName(e.target.value)}
+            placeholder="Enter receiver name"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-base outline-none focus:border-blue-700"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1 block text-sm font-semibold">
+            Receiver UPI ID
+          </label>
+
+          <input
+            type="text"
+            value={receiverUPI}
+            onChange={(e) => setReceiverUPI(e.target.value)}
+            placeholder="Enter UPI ID"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-base outline-none focus:border-blue-700"
+          />
+        </div>
+
+      </div>
     </div>
   );
 }
