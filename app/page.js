@@ -214,7 +214,7 @@ export default function App() {
           onClick={() => setReferenceNumber(generateReference())}
           className="w-full rounded-lg bg-[#08477f] py-3 text-sm font-bold text-white"
         >
-          Generate New Demo Reference
+          Generate New Demoo Reference
         </button>
       </div>
 
