@@ -252,6 +252,15 @@ export default function App() {
         </div>
 
       </div>
+       <div className="w-full max-w-md overflow-hidden rounded-xl">
+
+        <img
+          src="https://i.ibb.co/bMTng55R/photo-2026-11-29-07-59-00-removebg-preview.png"
+          alt="Poster"
+          className="w-full h-auto object-contain"
+        />
+
+      </div>
     </div>
   );
 }
