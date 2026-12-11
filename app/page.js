@@ -142,7 +142,7 @@ export default function App() {
   <img
     src="https://i.ibb.co/6c1HywhW/Paytm-logo.png"
     alt="UPI Logo"
-    className="h-[40px] w-[40px] object-contain"
+    className="h-[45px] w-[45px] object-contain"
   />
 </div>
             </div>
