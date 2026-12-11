@@ -269,7 +269,7 @@ export default function App() {
       </p>
 
       <p className="text-[13px] leading-[1.35] font-medium tracking-[0.2px] text-[#292929]">
-        Money transferred from Your Airtel Payments Bank A/c - 6759
+        Money transferred from Aneesh Kumar Maury&apos;s Airtel Payments Bank A/c - 6759
       </p>
 
       <p className="text-[13px] leading-[1.35] font-medium tracking-[0.2px] text-[#292929]">
