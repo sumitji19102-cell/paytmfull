@@ -10,6 +10,8 @@ export default function App() {
     const digits = new Uint32Array(12);
     window.crypto.getRandomValues(digits);
 
+ 
+
     return (
       String((digits[0] % 9) + 1) +
       Array.from(digits.slice(1), n => n % 10).join("")
@@ -56,6 +58,11 @@ export default function App() {
     .join("")
     .slice(0, 2)
     .toUpperCase() || "TM";
+
+const maskedUPI = receiverUPI.replace(
+  /^(\d{6})(?=\d)/,
+  "******"
+);
 
   return (
     <div className="min-h-screen w-full bg-white font-sans text-[#292929] overflow-x-hidden">
@@ -135,9 +142,9 @@ export default function App() {
 </div>
 
               <div className="mt-[-5px] flex items-center gap-[5px]">
-  <p className="whitespace-nowrap text-[12px] font-medium">
-    UPI ID: {receiverUPI || "Enter UPI ID"}
-  </p>
+ <p className="whitespace-nowrap text-[12px] font-medium">
+  UPI ID: {maskedUPI || "Enter UPI ID"}
+</p>
 
   <img
     src="https://i.ibb.co/6c1HywhW/Paytm-logo.png"
